@@ -1,0 +1,29 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    <ul class="nav-item">
+        {% for category in categories_set %}
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'index' %}?category={{ category }}">{{ category }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% for item in items %}
+        <div>
+            <a href="{% url 'listing' title=item.title %}">
+                <h3>{{ item.title }}</h3>
+                {% if item.image %}
+                    <img src="{{ item.image }}" alt="{{ item.title }}">
+                {% else %}
+                    <img src="{{ item.image|default:'https://via.placeholder.com/300x200?text=No+Image' }}" alt="{{ item.title }}">
+                {% endif %}
+            </a>
+        </div>
+        <hr/>
+        <br/>
+        <br/>
+    {% endfor %}
+{% endblock %}

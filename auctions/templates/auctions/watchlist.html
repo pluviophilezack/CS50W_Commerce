@@ -1,0 +1,26 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Your Watch List</h2>
+
+    {% for item in items %}
+        <div>
+            <a href="{% url 'listing' title=item.title %}">
+                <h3>{{ item.title }}</h3>
+                <form action="{% url 'watchlist'%}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button type="submit" class="btn btn-outline-warning">Remove it from watch list</button>
+                </form>
+                <img src="{{ item.image }}" alt="{{ item.title }}">
+            </a>
+        </div>
+        <hr/>
+        <br/>
+        <br/>
+    {% empty %}
+        <p>Your watch list is empty.<p>
+    
+    {% endfor %}
+
+{% endblock %}

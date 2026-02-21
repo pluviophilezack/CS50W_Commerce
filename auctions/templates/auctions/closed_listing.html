@@ -1,0 +1,90 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %}
+{{ item.title }}
+{% endblock %}
+
+
+{% block body %}
+    <h1>{{ item.title }}</h1>
+    <div>
+        <h3>description</h3>
+        <p>{{ item.description }}</p>
+    </div>
+    <div>
+        <h3>Consignor</h3>
+        <p>{{ item.consignor.username }}</p>
+    </div>
+
+    {% if item.image %}
+        <div>
+            <img src="{{ item.image }}" alt="{{ listing.title }}">
+        </div>
+    {% else %}
+        <div class="no-image">
+            <p>No image provided for this item.</p>
+        </div>
+    {% endif %}
+    <div>
+        <h3>Active</h3>
+        <p>{{ item.is_active }}</p>
+    </div>
+    <div>
+        <h3>Created_at</h3>
+        <p>{{ item.created_at }}</p>
+    </div>
+
+    <div>
+        <h3>Categories</h3>
+        {% for category in item.categories.all %}
+        <span>{{ category }},</span>
+        {% endfor %}
+    </div>
+
+
+    <div>
+        <h3>Bidding</h3>
+
+        {% if is_successful_bidder %}
+            <div>You are successful bidder!</div>
+        {% endif %}
+
+        <div>
+            Deal Price: ${{ highest_price }}
+        </div>
+        <div>
+            Bid Histories
+            <ul>
+                {% for bid_history in bid_histories %}
+                <li>${{ bid_history.bid }} </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+        <div>
+        <h3>Comments</h3>
+        <ul>
+            {% for comment in comments %}
+            <li>
+                <div>{{ comment.reviewer.username }}:</div>
+                <div>{{ comment.content }}</div>
+                <div>writed at {{ comment.created_at | date:"Y-m-d H:i"}}</div>
+            </li>
+            <hr/>
+            {% endfor %}
+        </ul>
+
+        <h3>Leave a Comment</h3>
+        <!-- Add comment_form here -->
+        <form action="{% url 'comment' item_id=item.id %}" method="post">
+            {% csrf_token %}
+            {{ comment_form.content }}
+            <input type="submit" value="Comment">
+        </form>
+    </div>
+
+
+
+
+{% endblock %}

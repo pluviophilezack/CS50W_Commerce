@@ -1,0 +1,93 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+# If you collectstatic into a folder named `static` uncomment below
+# static/
+# Ignore compiled migration files but keep migration sources under version control
+*/migrations/__pycache__/
+*/migrations/*.pyc
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+.venv3/
+venv3/
+
+# dotenv environment files
+.env
+.env.*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# macOS
+.DS_Store
+
+# Node / frontend
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# PyCharm
+*.iml
+
+# Type check / caches
+.mypy_cache/
+
+# Celery
+celerybeat-schedule
+
+# Logs
+logs/
+*.log
